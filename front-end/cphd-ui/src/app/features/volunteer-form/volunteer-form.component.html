@@ -1,0 +1,20 @@
+<h2>
+    The Form Starts from here 
+</h2>
+<form [formGroup] = "volunteerForm" 
+    (ngSubmit) = "saveVolunteerInForm()">
+    <div>
+        <label>name</label>
+        <input type="text" formControlName = "name">
+        @if(volunteerForm.get('name')?.invalid && volunteerForm.get('name')?.touched){
+            <small>Name is required</small>
+        }
+    </div>
+    <div>
+        <label>age</label>
+        <input type="number" formControlName = "age">
+    </div>
+    <button type="submit" [disabled]="!volunteerForm.valid">
+        save
+    </button>
+</form>
